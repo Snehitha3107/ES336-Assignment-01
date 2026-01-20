@@ -1,0 +1,3 @@
+Python Matrix Multiplication Timing (N = 512)
+
+xecution time: 38.72062540054321 seconds
