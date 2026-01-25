@@ -1,6 +1,6 @@
 import time
 
-N = 512
+N = 1024
 
 A = [[i + j for j in range(N)] for i in range(N)]
 B = [[i - j for j in range(N)] for i in range(N)]

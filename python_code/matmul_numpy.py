@@ -1,7 +1,7 @@
 import numpy as np
 import time
 
-N = 512
+N = 1024
 
 A = np.random.randint(0, 10, (N, N))
 B = np.random.randint(0, 10, (N, N))

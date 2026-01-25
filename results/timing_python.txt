@@ -1,3 +1,4 @@
-Python Matrix Multiplication Timing (N = 512)
+Pure Python Matrix Multiplication (N = 1024)
 
-Execution time: 46.8263680934906 seconds
+Execution Time: 452.91 seconds (~7.5 minutes)
+Timing measured using PowerShell Measure-Command.

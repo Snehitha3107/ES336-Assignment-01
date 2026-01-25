@@ -1,3 +1,4 @@
-NumPy Matrix Multiplication Timing (N = 512)
+NumPy Matrix Multiplication (N = 1024)
 
-NumPy execution time: 0.09545302391052246 seconds
+Execution Time: 7.68 seconds
+Timing measured using PowerShell Measure-Command.
