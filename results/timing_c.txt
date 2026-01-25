@@ -1,8 +1,7 @@
-C Matrix Multiplication Timings (N = 512)
+C Matrix Multiplication Timings (N = 1024)
 
--O0 :
-Execution time: 0.627000 seconds
--O2 :
-Execution time: 0.160000 seconds
--O3 : 
-Execution time: 0.154000 seconds
+O0 : 6.80 seconds
+O2 : 1.92 seconds
+O3 : 1.79 seconds
+
+Timing measured using PowerShell Measure-Command.
