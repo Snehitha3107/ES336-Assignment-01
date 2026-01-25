@@ -1,13 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 
-#define N 512   // Matrix size (can change to 1024 later)
+#define N 1024
 
 int main() {
     int i, j, k;
-    clock_t start, end;
-    double cpu_time_used;
 
     // Allocate memory
     int **A = (int **)malloc(N * sizeof(int *));
@@ -29,9 +26,6 @@ int main() {
         }
     }
 
-    // Start timing
-    start = clock();
-
     // Matrix multiplication
     for (i = 0; i < N; i++) {
         for (j = 0; j < N; j++) {
@@ -40,12 +34,6 @@ int main() {
             }
         }
     }
-
-    // End timing
-    end = clock();
-
-    cpu_time_used = ((double)(end - start)) / CLOCKS_PER_SEC;
-    printf("Execution time: %f seconds\n", cpu_time_used);
 
     // Free memory
     for (i = 0; i < N; i++) {

@@ -1,9 +1,6 @@
 	.file	"matmul.c"
 	.text
 	.def	__main;	.scl	2;	.type	32;	.endef
-	.section .rdata,"dr"
-.LC3:
-	.ascii "Execution time: %f seconds\12\0"
 	.section	.text.startup,"x"
 	.p2align 4,,15
 	.globl	main
@@ -27,27 +24,27 @@ main:
 	.seh_endprologue
 	xorl	%ebp, %ebp
 	call	__main
-	movl	$4096, %ecx
+	movl	$8192, %ecx
 	call	malloc
-	movl	$4096, %ecx
+	movl	$8192, %ecx
 	movq	%rax, %rsi
 	call	malloc
-	movl	$4096, %ecx
+	movl	$8192, %ecx
 	movq	%rax, %rdi
 	call	malloc
 	movq	%rax, %rbx
 .L2:
-	movl	$2048, %ecx
+	movl	$4096, %ecx
 	call	malloc
-	movl	$2048, %ecx
+	movl	$4096, %ecx
 	movq	%rax, (%rsi,%rbp)
 	call	malloc
-	movl	$2048, %ecx
+	movl	$4096, %ecx
 	movq	%rax, (%rdi,%rbp)
 	call	malloc
 	movq	%rax, (%rbx,%rbp)
 	addq	$8, %rbp
-	cmpq	$4096, %rbp
+	cmpq	$8192, %rbp
 	jne	.L2
 	movdqa	.LC0(%rip), %xmm7
 	xorl	%ebp, %ebp
@@ -59,7 +56,7 @@ main:
 	movq	(%rdi,%rbp,8), %rax
 	pshufd	$0, %xmm3, %xmm1
 	movq	(%rbx,%rbp,8), %rcx
-	leaq	2048(%rdx), %r8
+	leaq	4096(%rdx), %r8
 .L3:
 	movdqa	%xmm0, %xmm2
 	addq	$16, %rdx
@@ -68,7 +65,7 @@ main:
 	movups	%xmm2, -16(%rdx)
 	cmpq	%r8, %rdx
 	jne	.L3
-	leaq	2048(%rax), %rdx
+	leaq	4096(%rax), %rdx
 	movdqa	%xmm7, %xmm0
 .L4:
 	movdqa	%xmm1, %xmm2
@@ -79,14 +76,12 @@ main:
 	cmpq	%rax, %rdx
 	jne	.L4
 	xorl	%edx, %edx
-	movl	$2048, %r8d
+	movl	$4096, %r8d
 	addq	$1, %rbp
 	call	memset
-	cmpq	$512, %rbp
+	cmpq	$1024, %rbp
 	jne	.L5
-	call	clock
 	xorl	%r11d, %r11d
-	movl	%eax, %ebp
 .L6:
 	movq	(%rbx,%r11), %r10
 	xorl	%r8d, %r8d
@@ -101,26 +96,17 @@ main:
 	imull	(%r9,%rax,4), %edx
 	addq	$1, %rax
 	addl	%edx, %ecx
-	cmpq	$512, %rax
+	cmpq	$1024, %rax
 	jne	.L7
 	movl	%ecx, (%r10,%r8)
 	addq	$4, %r8
-	cmpq	$2048, %r8
+	cmpq	$4096, %r8
 	jne	.L10
 	addq	$8, %r11
-	cmpq	$4096, %r11
+	cmpq	$8192, %r11
 	jne	.L6
-	call	clock
-	pxor	%xmm0, %xmm0
-	leaq	.LC3(%rip), %rcx
-	subl	%ebp, %eax
 	xorl	%ebp, %ebp
-	cvtsi2sd	%eax, %xmm0
-	divsd	.LC2(%rip), %xmm0
-	movapd	%xmm0, %xmm1
-	movq	%xmm0, %rdx
-	call	printf
-.L11:
+.L9:
 	movq	(%rsi,%rbp), %rcx
 	call	free
 	movq	(%rdi,%rbp), %rcx
@@ -128,8 +114,8 @@ main:
 	movq	(%rbx,%rbp), %rcx
 	addq	$8, %rbp
 	call	free
-	cmpq	$4096, %rbp
-	jne	.L11
+	cmpq	$8192, %rbp
+	jne	.L9
 	movq	%rsi, %rcx
 	call	free
 	movq	%rdi, %rcx
@@ -160,13 +146,7 @@ main:
 	.long	4
 	.long	4
 	.long	4
-	.align 8
-.LC2:
-	.long	0
-	.long	1083129856
 	.ident	"GCC: (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.1.0"
 	.def	malloc;	.scl	2;	.type	32;	.endef
 	.def	memset;	.scl	2;	.type	32;	.endef
-	.def	clock;	.scl	2;	.type	32;	.endef
-	.def	printf;	.scl	2;	.type	32;	.endef
 	.def	free;	.scl	2;	.type	32;	.endef
